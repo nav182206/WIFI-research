@@ -1,0 +1,22 @@
+{
+  "raw_labels": {
+    "unsmoothed": {
+      "acc": 0.4793,
+      "macro_f1": 0.321
+    },
+    "smoothed_w5": {
+      "acc": 0.5289,
+      "macro_f1": 0.4302
+    }
+  },
+  "canonical_labels": {
+    "unsmoothed": {
+      "acc": 0.843,
+      "macro_f1": 0.7367
+    },
+    "smoothed_w5": {
+      "acc": 0.9421,
+      "macro_f1": 0.8763
+    }
+  }
+}

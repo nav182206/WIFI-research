@@ -1,0 +1,26 @@
+{
+  "samples_total": 1181,
+  "samples_test": 177,
+  "rooms": [
+    "Conference Room",
+    "Lab Dataset",
+    "Meeting Room Dataset",
+    "miniLab"
+  ],
+  "room_clf": {
+    "acc": 0.5876,
+    "macro_f1": 0.3759
+  },
+  "xy_hgb": {
+    "mean_err_m": 8.192,
+    "median_err_m": 7.912,
+    "rmse_m": 6.42,
+    "mae_xy_m": 5.364
+  },
+  "xy_rf": {
+    "mean_err_m": 7.996,
+    "median_err_m": 7.424,
+    "rmse_m": 6.248,
+    "mae_xy_m": 5.206
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "tail_weighted_win_1": {
+    "acc": 0.5418,
+    "macro_f1": 0.1757
+  },
+  "tail_weighted_win_5": {
+    "acc": 0.5418,
+    "macro_f1": 0.1757
+  },
+  "tail_weighted_win_9": {
+    "acc": 0.5418,
+    "macro_f1": 0.1757
+  }
+}

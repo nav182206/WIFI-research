@@ -1,0 +1,27 @@
+{
+  "elapsed_s": 25.24,
+  "D1_stratified_5fold": {
+    "n": 4898,
+    "acc": 0.9477,
+    "macro_f1": 0.9488
+  },
+  "D1_contiguous_persrc_w5": {
+    "n_test": 980,
+    "n_total": 4898,
+    "acc": 0.9878,
+    "macro_f1": 0.8905
+  },
+  "D2_stratified_5fold": {
+    "n": 6459,
+    "acc": 0.9875,
+    "macro_f1": 0.7459
+  },
+  "D3_spatial": {
+    "n_total": 1181,
+    "cv5_mean_m": 7.5823,
+    "cv5_median_m": 7.3455,
+    "holdout_n": 178,
+    "holdout_mean_m": 7.2172,
+    "holdout_median_m": 6.6801
+  }
+}

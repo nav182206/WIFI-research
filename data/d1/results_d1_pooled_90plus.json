@@ -1,0 +1,18 @@
+{
+  "naive_tail_acc": 0.5418,
+  "naive_tail_macro_f1": 0.1757,
+  "per_source_contiguous": {
+    "win_1": {
+      "acc": 0.9622,
+      "macro_f1": 0.7808
+    },
+    "win_5": {
+      "acc": 0.9796,
+      "macro_f1": 0.8701
+    },
+    "win_9": {
+      "acc": 0.9806,
+      "macro_f1": 0.8515
+    }
+  }
+}

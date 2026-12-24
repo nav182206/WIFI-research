@@ -1,0 +1,10 @@
+{
+  "raw_hgb": {
+    "hf_contiguous_acc": 0.0413,
+    "hf_contiguous_macro_f1": 0.0303
+  },
+  "win_norm_hgb": {
+    "hf_contiguous_acc": 0.4215,
+    "hf_contiguous_macro_f1": 0.2492
+  }
+}

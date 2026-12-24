@@ -8,3 +8,6 @@ __pycache__/
 *.synctex.gz
 # Uncomment below if any raw .npy exceeds GitHub's 100 MB limit
 # data/*.npy
+
+data/d2/nist_breathesmart_X.npy
+data/d1/ut_har_X_train.npy
