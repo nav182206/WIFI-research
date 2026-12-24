@@ -1,0 +1,18 @@
+{
+  "intel_exists": true,
+  "nist_exists": true,
+  "shapes": {
+    "intel": [
+      306,
+      200,
+      90
+    ],
+    "nist": [
+      6153,
+      200,
+      90
+    ]
+  },
+  "source_probe_5fold_acc_mean": 1.0,
+  "source_probe_runtime_ms": 282.8
+}

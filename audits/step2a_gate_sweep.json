@@ -1,0 +1,41 @@
+{
+  "threshold_sensitivity_7d": {
+    "24h": {
+      "resets": 9,
+      "alerts": 0,
+      "first_alert_h": null
+    },
+    "48h": {
+      "resets": 9,
+      "alerts": 0,
+      "first_alert_h": null
+    },
+    "72h": {
+      "resets": 9,
+      "alerts": 0,
+      "first_alert_h": null
+    },
+    "96h": {
+      "resets": 9,
+      "alerts": 0,
+      "first_alert_h": null
+    }
+  },
+  "mc_missed_crossing_48h": [
+    {
+      "miss_p": 0.01,
+      "mean_extra_resets": 99.255,
+      "mean_48h_alerts": 0.0
+    },
+    {
+      "miss_p": 0.05,
+      "mean_extra_resets": 415.605,
+      "mean_48h_alerts": 0.0
+    },
+    {
+      "miss_p": 0.1,
+      "mean_extra_resets": 703.095,
+      "mean_48h_alerts": 0.0
+    }
+  ]
+}
