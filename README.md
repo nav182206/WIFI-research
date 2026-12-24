@@ -1,34 +1,104 @@
-﻿# Occupancy-Gated Wi-Fi CSI Sensing for Privacy-Preserving Monitoring of Prolonged Solo Stay and Early Signs of Social Withdrawal
+﻿cd C:\\Users\\suria\\WIFI-research
 
-**Authors:** Guruprakash J., Naveen A., Krithika L.B.  
-**Affiliations:** SCOPE, VIT-AP University (Amaravati, Andhra Pradesh, India) & SCORE, VIT (Vellore, Tamil Nadu, India)
 
-Companion repository for the IEEEtran manuscript (Japan 23-12.pdf). The framework pairs an outdoor doorway occupancy counter with a camera-free indoor Wi-Fi Channel State Information (CSI) pipeline so indoor sensing is gated by household occupancy (n = 0, n = 1, n > 1) rather than capturing indoor video.
 
-## Framework Overview
-- **n = 0 (Empty / S0):** Indoor CSI inference idles; solo-stay timer pauses for short absences (< 1 h) or resets for longer ones.
-- **n = 1 (Solo / S1):** Runs shared-encoder multi-head (SE-MH) CSI inference across D1, D2, and D3 as non-triggering context while accumulating a solo-stay timer toward a configurable check-in threshold (48 h default; up to 72 h).
-- **n > 1 (Group / S2):** Resets the solo-stay timer, suspends per-person CSI inference, and reports only occupancy count plus coarse household Active/Rest status.
+@'
 
-*Note:* This system is a non-clinical, privacy-preserving check-in aid, not a clinical diagnosis or measure of loneliness.
+\# Occupancy-Gated Wi-Fi CSI Sensing (`WIFI-research`)
 
-## Repository Layout
-- code/ - Training, evaluation, gate-replay, and audit scripts.
-- udits/ - Verification JSONs (step2a_gate_sweep.json, step2b_d1_context.json, step2c_source_probe.json, step2d_baseline_timing.json).
-- graphs/ - Figures organized by d1/, d2/, d3/, and overall/.
-- data/ - Processed arrays and evaluation outputs split into d1/, d2/, and d3/ (harmonized (N, 200, 90) loat32 CSI windows where applicable).
-- paper/ - Manuscript source (.tex) and compiled PDF (Japan 23-12.pdf).
 
-## Benchmark Highlights (SE-MH)
-| Domain / Task | Split / Evaluation | Sample Size | Key Metrics |
-| :--- | :--- | :--- | :--- |
-| **D1: Activity (4 classes)** | Stratified 5-fold CV (w=1) | n = 4,898 | 94.77% acc, 0.9488 Macro-F1 |
-| **D1: Activity (4 classes)** | Contiguous per-source (w=1 / w=5) | n_test = 980 | 95.51% (0.7777 F1) / 98.78% (0.8905 F1) |
-| **D2: Source / Config** | Stratified 5-fold CV | n = 6,459 | 98.75% acc, 0.7459 Macro-F1 |
-| **D3: Coarse 2D Loc.** | 5-fold OOF / 15% holdout | n = 1,181 / 178 | 7.58 m / 7.22 m mean (7.35 m / 6.68 m med.) |
 
-## Excluded Large Files & Disclosures
-- **GitHub 100 MB limit:** data/d1/ut_har_X_train.npy (273.08 MB) and data/d2/nist_breathesmart_X.npy (422.49 MB) remain local and are excluded via .gitignore.
-- **D2 caveats:** Dominated by dataset/configuration imbalance (config0001 = 6,153 of 6,459 samples; a mean-amplitude linear probe separates Intel Respiratory from NIST BreatheSmart at 100% 5-fold accuracy), so it is reported as a source/configuration benchmark rather than validated respiration-rate regression.
-- **D3 caveats:** Does not consistently beat room-center baselines (OOF: 7.58 m vs. 7.56 m; holdout: 7.22 m vs. 7.29 m).
-- **Deployment status:** Gate timing/replay checks are simulated; live doorway hardware drift, guest-stayover edge cases, and single-task CNN/MLP latency benchmarks remain future work.
+Companion repository for the manuscript \*\*Occupancy-Gated Wi-Fi CSI Sensing for Privacy-Preserving Monitoring of Prolonged Solo Stay and Early Signs of Social Withdrawal\*\* (VIT-AP University \& VIT).
+
+
+
+> \*\*Audit \& Transparency Note:\*\* The benchmark scripts in `code/` that compute the reported D1/D2/D3 metrics use scikit-learn \*\*`HistGradientBoosting`\*\* estimators (`HistGradientBoostingClassifier` and multi-output `HistGradientBoostingRegressor`, with `RandomForestRegressor` in one runner) on extracted window features—\*\*not\*\* a standalone PyTorch \*\*SE-MH\*\* 1-D CNN module. This distinction is documented explicitly for faculty review.
+
+
+
+\---
+
+
+
+\## Headline Results \& Known Caveats
+
+
+
+| Domain | Task / Benchmark | Split / Setting | $n$ | Headline Metric | Caveats / Baselines |
+
+| :--- | :--- | :--- | :---: | :--- | :--- |
+
+| \*\*D1\*\* | 4-class Activity Recognition | Stratified 5-fold CV ($w=1$) | `4,898` | \*\*94.77% acc\*\* (0.9488 Macro-F1) | Contiguous $w=1$: 95.51% (0.7777 F1); $w=5$: 98.78% (0.8905 F1), $n\_{\\text{test}}=980$ |
+
+| \*\*D2\*\* | Source / Config Classification | Stratified 5-fold CV | `6,459` | \*\*98.75% acc\*\* (0.7459 Macro-F1) | Dominated by `config0001` (`6,153`, 95.26%); not validated clinical breathing bands |
+
+| \*\*D3\*\* | Coarse 2D Localization $(x, y)$ | 5-fold OOF | `1,181` | \*\*7.35 m median\*\* (7.58 m mean, 12.90 m p90) | Near room-center baseline (7.31 m median); 15% holdout med. = 6.68 m ($n=178$) |
+
+
+
+\---
+
+
+
+\## Repository Structure
+
+
+
+```text
+
+WIFI-research/
+
+├── code/
+
+│   ├── collect\_all\_d1\_d2\_d3.py         # Consolidated D1/D2/D3 5-fold \& contiguous evaluation
+
+│   ├── compute\_d3\_median\_and\_table.py  # D3 OOF median/mean error \& summary table generator
+
+│   ├── run\_d1\_d2\_d3\_coords.py          # D1/D2/D3 runner; exports D3 OOF error array
+
+│   ├── run\_d1\_d2\_d3\_fast.py            # Fast multi-domain benchmark runner
+
+│   └── run\_d1\_d2\_d3\_quick.py           # Quick multi-domain benchmark runner
+
+├── data/
+
+│   ├── d1/                             # results\_d1\_\*.json, step2b\_d1\_context.json, ut\_har\_\* arrays
+
+│   ├── d2/                             # results\_d1\_d2\_d3\_quick.json, intel\_respiratory\_\*, nist\_breathesmart\_y
+
+│   ├── d3/                             # results\_d3\_spatial.json, d3\_err\_oof.npy, csi\_indoor\_loc\_\*
+
+│   └── predictions/d1/                 # d1\_oof\_pred.npy, d1\_y\_true.npy
+
+├── audits/
+
+│   ├── step2a\_gate\_sweep.json          # Occupancy gate threshold/debounce sweep
+
+│   ├── step2b\_d1\_context.json          # D1 context check
+
+│   ├── step2c\_source\_probe.json        # D2 source separability probe
+
+│   └── step2d\_baseline\_timing.json     # Baseline runtime metrics
+
+└── graphs/
+
+&#x20;   ├── overall/
+
+&#x20;   │   ├── 1.png                       # Paper Fig. 1: occupancy-gated framework diagram
+
+&#x20;   │   └── overall\_summary\_all\_domains.png  # All-domain summary chart (repo audit visual)
+
+&#x20;   ├── d1/
+
+&#x20;   │   └── fig\_d1\_confusion.png        # Paper Fig. 2: D1 normalized confusion matrix (w=5)
+
+&#x20;   ├── d2/
+
+&#x20;   │   └── d2\_summary\_audit.png        # D2 imbalance \& per-class F1 audit chart
+
+&#x20;   └── d3/
+
+&#x20;       └── fig\_d3\_cdf.png              # Paper Fig. 3: D3 empirical error CDF (med = 7.35 m)
+
+
+
